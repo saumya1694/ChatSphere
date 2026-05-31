@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatSphere | Connect. Chat. Collaborate.</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Outfit Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="landing-body">
+  
+  <!-- Floating CSS Bubbles in Background -->
+  <div class="bubbles-container">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <div class="landing-container">
+    <div class="glass-card join-card animate-fade-in">
+      <div class="brand-header">
+        <h1 class="logo-text">💬 ChatSphere</h1>
+        <p class="tagline">Connect. Chat. Collaborate in Real Time.</p>
+      </div>
+
+      <div id="alert-box" class="alert-box" style="display: none;"></div>
+
+      <form id="join-form">
+        <div class="form-group">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" id="username" class="form-input" placeholder="Your name..." minlength="3" maxlength="20" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="room" class="form-label">Room Name</label>
+          <input type="text" id="room" class="form-input" placeholder="Room name (e.g. General)..." minlength="2" maxlength="30" required autocomplete="off">
+        </div>
+
+        <div class="quick-join-section">
+          <span class="quick-join-title">Or Quick Join:</span>
+          <div class="quick-join-buttons">
+            <button type="button" class="btn-quick-join" data-room="General">🌍 General</button>
+            <button type="button" class="btn-quick-join" data-room="Tech Talk">💻 Tech Talk</button>
+            <button type="button" class="btn-quick-join" data-room="Gaming">🎮 Gaming</button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-join" class="btn-primary-gradient btn-full">
+          <span>Join Chat Room</span>
+        </button>
+      </form>
+
+      <hr class="separator">
+
+      <div class="active-rooms-container">
+        <h3>Active Rooms</h3>
+        <div id="active-rooms-list" class="active-rooms-list">
+          <div class="no-rooms-msg">No active rooms right now. Create one above!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="join.js"></script>
+</body>
+</html>

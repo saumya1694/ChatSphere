@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Room | ChatSphere</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Outfit Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="chat-body">
+  
+  <div class="chat-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside id="left-sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="logo-text">💬 ChatSphere</h2>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only">&times;</button>
+      </div>
+
+      <!-- Active Rooms Section -->
+      <div class="sidebar-section">
+        <h3 class="section-title">Rooms</h3>
+        <div id="rooms-list" class="sidebar-list">
+          <!-- Dynamically populated rooms -->
+        </div>
+      </div>
+
+      <!-- Online Users Section -->
+      <div class="sidebar-section">
+        <h3 class="section-title">Online Now</h3>
+        <div id="users-list" class="sidebar-list">
+          <!-- Dynamically populated users -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT AREA -->
+    <main class="chat-main">
+      
+      <!-- Top Bar -->
+      <header class="chat-header">
+        <div class="header-left">
+          <button id="menu-btn" class="icon-btn mobile-only">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="room-details">
+            <h2 id="current-room-name">#General</h2>
+            <span id="header-user-count" class="online-indicator-text">👥 0 online</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button id="info-btn" class="icon-btn" title="Room Info">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Viewport -->
+      <div id="messages-container" class="messages-container">
+        <!-- Messages will be rendered here -->
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="typing-indicator" class="typing-indicator" style="display: none;">
+        <span id="typing-text">User is typing</span>
+        <div class="typing-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- Bottom Chat Input Bar -->
+      <footer class="chat-input-bar">
+        <div class="input-actions">
+          <button id="emoji-btn" class="emoji-btn" title="Insert Emoji">😊</button>
+          
+          <!-- Emoji Picker Popup -->
+          <div id="emoji-picker" class="emoji-picker" style="display: none;">
+            <div class="emoji-grid">
+              <span class="emoji-item">😊</span><span class="emoji-item">😂</span>
+              <span class="emoji-item">🤣</span><span class="emoji-item">👍</span>
+              <span class="emoji-item">🔥</span><span class="emoji-item">🎉</span>
+              <span class="emoji-item">❤️</span><span class="emoji-item">✨</span>
+              <span class="emoji-item">💻</span><span class="emoji-item">🎮</span>
+              <span class="emoji-item">🌍</span><span class="emoji-item">🙌</span>
+              <span class="emoji-item">😎</span><span class="emoji-item">👀</span>
+              <span class="emoji-item">🚀</span><span class="emoji-item">👋</span>
+              <span class="emoji-item">💡</span><span class="emoji-item">🤔</span>
+              <span class="emoji-item">💯</span><span class="emoji-item">💬</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-wrapper">
+          <textarea id="message-input" placeholder="Type a message..." maxlength="500" rows="1"></textarea>
+          <span id="char-counter" class="char-counter">0 / 500</span>
+        </div>
+
+        <button id="send-btn" class="btn-send btn-primary-gradient" title="Send Message">
+          <span>✈️</span>
+        </button>
+      </footer>
+    </main>
+
+    <!-- RIGHT ROOM INFO PANEL -->
+    <section id="right-panel" class="right-panel">
+      <div class="panel-header">
+        <h3>Room Info</h3>
+      </div>
+      <div class="panel-content">
+        <div class="info-card">
+          <span class="info-label">Created</span>
+          <span class="info-value">just now</span>
+        </div>
+        <div class="info-card">
+          <span class="info-label">Messages</span>
+          <span id="room-msg-count" class="info-value">0</span>
+        </div>
+        <div class="info-user-list-header">
+          <h4>Room Directory</h4>
+        </div>
+        <div id="right-user-list" class="panel-user-list">
+          <!-- Online users with avatars -->
+        </div>
+      </div>
+      <div class="panel-footer">
+        <button id="leave-room-btn" class="btn-danger-outline btn-full">Leave Room</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast Notification Overlay -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Socket.io automatic library route and local controller script -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>
